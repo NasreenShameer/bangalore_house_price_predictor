@@ -1,5 +1,5 @@
 import streamlit as st
-import pickle, json
+import joblib, json
 import pandas as pd
 import numpy as np
 
@@ -7,7 +7,7 @@ st.title("Bangalore House Price Predictor")
 
 @st.cache_resource
 def load():
-    model = pickle.load(open("house_model.pkl", "rb"))
+    model = joblib.load("house_model.pkl")
     columns = json.load(open("columns.json"))
     return model, columns
 
